@@ -1,0 +1,43 @@
+<module>
+	<rawname>googlecontacts</rawname>
+	<repo>unsupported</repo>
+	<name>Google Contacts Sync</name>
+	<version>17.0.1</version>
+	<publisher>Oliver Hardman</publisher>
+	<license>GPLv3+</license>
+	<licenselink>http://www.gnu.org/licenses/gpl-3.0.txt</licenselink>
+	<category>Applications</category>
+	<description>FreePBX module syncing Google Contacts into Contact Manager groups.</description>
+	<menuitems>
+		<googlecontacts>Google Contacts</googlecontacts>
+	</menuitems>
+	<depends>
+		<version>17.0.1</version>
+		<module>contactmanager ge 17.0.1</module>
+	</depends>
+	<supported>
+		<version>17.0</version>
+	</supported>
+	<hooks>
+		<framework class="Chown" namespace="FreePBX\Console\Command">
+			<method callingMethod="fwcChownFiles" class="Googlecontacts" namespace="FreePBX\modules">chownFreepbx</method>
+		</framework>
+	</hooks>
+	<database>
+		<table name="googlecontacts_accounts">
+			<field name="id" type="integer" primaryKey="true" autoincrement="true"/>
+			<field name="email" type="string" length="190"/>
+			<field name="refresh_token" type="text"/>
+			<field name="group_id" type="integer" default="0"/>
+			<field name="owns_group" type="integer" default="1"/>
+			<field name="last_sync" type="integer" notnull="false"/>
+			<field name="last_error" type="text" notnull="false"/>
+		</table>
+		<table name="googlecontacts_entries">
+			<field name="account_id" type="integer" primaryKey="true"/>
+			<field name="resource_name" type="string" length="100" primaryKey="true"/>
+			<field name="entry_id" type="integer"/>
+			<field name="hash" type="string" length="64"/>
+		</table>
+	</database>
+</module>
