@@ -20,6 +20,13 @@ final class PdoEntryMap implements EntryMap
         return $entries;
     }
 
+    public function accountOf(int $entryId): ?int
+    {
+        $rows = $this->run('SELECT account_id FROM googlecontacts_entries WHERE entry_id = ?', [$entryId]);
+
+        return $rows === [] ? null : (int) $rows[0]['account_id'];
+    }
+
     public function save(int $accountId, string $contactId, int $entryId, string $hash): void
     {
         $this->forget($accountId, $contactId);
