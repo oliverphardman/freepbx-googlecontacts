@@ -1,0 +1,25 @@
+{
+    "name": "oliverphardman/freepbx-googlecontacts",
+    "description": "FreePBX module syncing Google Contacts into Contact Manager groups.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-pdo": "*",
+        "ext-sodium": "*"
+    },
+    "require-dev": {
+        "ext-pdo_sqlite": "*",
+        "ext-simplexml": "*",
+        "phpunit/phpunit": "^11.5"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
