@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# Enabled with: git config core.hooksPath .githooks
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+git diff --cached --check
+
+php_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.php')
+[ -n "$php_files" ] || exit 0
+
+command -v php >/dev/null 2>&1 || { echo "pre-commit: php is required but not installed." >&2; exit 1; }
+[ -x vendor/bin/phpunit ] || { echo "pre-commit: run 'composer install' first." >&2; exit 1; }
+
+for file in $php_files; do
+	php -l "$file" >/dev/null
+done
+php vendor/bin/phpunit
