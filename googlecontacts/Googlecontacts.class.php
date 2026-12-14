@@ -12,6 +12,7 @@ use FreePBX\modules\Googlecontacts\Contact\ContactManagerGroup;
 use FreePBX\modules\Googlecontacts\Contact\ContactSource;
 use FreePBX\modules\Googlecontacts\Contact\SmsContactSource;
 use FreePBX\modules\Googlecontacts\Google\PeopleContactSource;
+use FreePBX\modules\Googlecontacts\Gui\ManagedContactNotice;
 use FreePBX\modules\Googlecontacts\Google\PhotoDownloader;
 use FreePBX\modules\Googlecontacts\Http\CurlHttpClient;
 use FreePBX\modules\Googlecontacts\OAuth\Authorisation;
@@ -37,6 +38,17 @@ class Googlecontacts extends FreePBX_Helpers implements BMO
     private const PAGE = 'config.php?display=googlecontacts';
 
     private const FLASH = 'googlecontacts_flash';
+
+    public static function myGuiHooks()
+    {
+        return ['INTERCEPT' => 'modules/contactmanager/page.contactmanager.php'];
+    }
+
+    public function doGuiIntercept($filename, &$output)
+    {
+        $notice = new ManagedContactNotice(new PdoEntryMap($this->FreePBX->Database), $this->accounts());
+        $output = $notice->render($_REQUEST) . $output;
+    }
 
     public function install()
     {
