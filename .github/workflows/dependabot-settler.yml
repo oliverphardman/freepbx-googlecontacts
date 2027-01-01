@@ -1,0 +1,30 @@
+name: Dependabot settler
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  settle:
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.user.login == 'dependabot[bot]'
+    concurrency:
+      group: dependabot-settler
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+    steps:
+      - uses: oliverphardman/dependabot-settler@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          rebase-token: ${{ secrets.DEPENDABOT_REBASE_TOKEN }}
+          app-client-id: ${{ vars.SETTLER_APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.SETTLER_APP_PRIVATE_KEY }}
